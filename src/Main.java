@@ -4,7 +4,6 @@ import java.util.Objects;
 public class Main {
     public static void main(String[] args) {
         System.out.println("\nHomework 13");
-
         System.out.println("=== Тестирование класса Product ===");
 
         Product p1 = new Product(101, "Смартфон X", 25000, "Электроника");
@@ -73,19 +72,13 @@ class Product {
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-
         Product other = (Product) obj;
         if (this.id != other.id) return false;
         return Objects.equals(this.category, other.category);
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public String getCategory() {
-        return category;
-    }
+    public int getId() { return id; }
+    public String getCategory() { return category; }
 }
 
 class Order {
@@ -112,7 +105,6 @@ class Order {
         if (obj == null || getClass() != obj.getClass()) return false;
 
         Order other = (Order) obj;
-
         if (!Objects.equals(this.customer, other.customer)) return false;
 
         Product[] otherBasket = other.basket;
@@ -126,7 +118,6 @@ class Order {
             if (current == null || otherProduct == null) return false;
             if (!current.equals(otherProduct)) return false;
         }
-
         return true;
     }
 }
