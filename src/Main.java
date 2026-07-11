@@ -1,6 +1,3 @@
-import java.util.Arrays;
-import java.util.Objects;
-
 public class Main {
     public static void main(String[] args) {
         System.out.println("\nHomework 13");
@@ -47,77 +44,5 @@ public class Main {
         System.out.println("o1 equals o3: " + o1.equals(o3));
         System.out.println("o1 equals o4: " + o1.equals(o4));
         System.out.println("o1 equals o5: " + o1.equals(o5));
-    }
-}
-
-class Product {
-    private int id;
-    private String name;
-    private int price;
-    private String category;
-
-    public Product(int id, String name, int price, String category) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-        this.category = category;
-    }
-
-    @Override
-    public String toString() {
-        return "Товар[артикул=" + id + ", название=" + name + ", цена=" + price + ", категория=" + category + "]";
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Product other = (Product) obj;
-        if (this.id != other.id) return false;
-        return Objects.equals(this.category, other.category);
-    }
-
-    public int getId() { return id; }
-    public String getCategory() { return category; }
-}
-
-class Order {
-    private String customer;
-    private Product[] basket;
-
-    public Order(String customer, Product[] basket) {
-        this.customer = customer;
-        if (basket == null) {
-            this.basket = new Product[0];
-        } else {
-            this.basket = Arrays.copyOf(basket, basket.length);
-        }
-    }
-
-    @Override
-    public String toString() {
-        return "Заказ[клиент=" + customer + ", корзина=" + Arrays.toString(basket) + "]";
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-
-        Order other = (Order) obj;
-        if (!Objects.equals(this.customer, other.customer)) return false;
-
-        Product[] otherBasket = other.basket;
-        if (this.basket.length != otherBasket.length) return false;
-
-        for (int i = 0; i < this.basket.length; i++) {
-            Product current = this.basket[i];
-            Product otherProduct = otherBasket[i];
-
-            if (current == null && otherProduct == null) continue;
-            if (current == null || otherProduct == null) return false;
-            if (!current.equals(otherProduct)) return false;
-        }
-        return true;
     }
 }
